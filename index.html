@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EduPulse — Student Data Collection Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-orb bg-orb-1" aria-hidden="true"></div>
+  <div class="bg-orb bg-orb-2" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <!-- Mobile Backdrop -->
+    <div id="sidebarBackdrop" class="sidebar-backdrop hidden"></div>
+
+    <!-- Sidebar Navigation -->
+    <aside id="sidebar" class="sidebar glass" aria-label="Sidebar Navigation">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+            <path d="M6 12v5c3 3 9 3 12 0v-5" />
+          </svg>
+        </div>
+        <div>
+          <span class="brand-name">EduPulse</span>
+          <span class="brand-tag">Student Portal</span>
+        </div>
+      </div>
+
+      <nav class="nav-menu">
+        <button type="button" class="nav-item active" data-nav="dashboard">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="7" height="7" rx="1.5" />
+            <rect x="14" y="3" width="7" height="7" rx="1.5" />
+            <rect x="3" y="14" width="7" height="7" rx="1.5" />
+            <rect x="14" y="14" width="7" height="7" rx="1.5" />
+          </svg>
+          <span>Dashboard</span>
+        </button>
+
+        <button type="button" class="nav-item" data-nav="formSection">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+            <circle cx="9" cy="7" r="4" />
+            <line x1="19" y1="8" x2="19" y2="14" />
+            <line x1="22" y1="11" x2="16" y2="11" />
+          </svg>
+          <span>Add Student</span>
+        </button>
+
+        <button type="button" class="nav-item" data-nav="recordsSection">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+            <circle cx="9" cy="7" r="4" />
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+            <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+          </svg>
+          <span>Student Records</span>
+        </button>
+
+        <button type="button" class="nav-item" id="navExportBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="7 10 12 15 17 10" />
+            <line x1="12" y1="15" x2="12" y2="3" />
+          </svg>
+          <span>Export CSV</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="storage-badge">
+          <span class="pulse-dot"></span>
+          <span>Firestore Cloud Sync</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="main-area">
+      <!-- Top Header -->
+      <header class="topbar glass">
+        <div class="topbar-left">
+          <button
+            type="button"
+            id="menuToggleBtn"
+            class="icon-btn mobile-only"
+            aria-label="Toggle navigation menu"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <line x1="3" y1="12" x2="21" y2="12" />
+              <line x1="3" y1="18" x2="21" y2="18" />
+            </svg>
+          </button>
+          <div>
+            <h1>Student Data Collection</h1>
+            <p class="topbar-subtitle">Manage enrollments, departments, and academic records</p>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <button type="button" id="topExportBtn" class="btn btn-outline">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="7 10 12 15 17 10" />
+              <line x1="12" y1="15" x2="12" y2="3" />
+            </svg>
+            <span>Export CSV</span>
+          </button>
+          <button type="button" id="topClearAllBtn" class="btn btn-danger-soft">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="3 6 5 6 21 6" />
+              <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" />
+              <path d="M10 11v6M14 11v6" />
+            </svg>
+            <span>Clear All</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Statistics Cards -->
+      <section id="dashboard" class="stats-grid" aria-label="Dashboard Statistics">
+        <article class="stat-card glass">
+          <div class="stat-icon stat-icon-purple">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+              <circle cx="9" cy="7" r="4" />
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+              <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+            </svg>
+          </div>
+          <div class="stat-info">
+            <span class="stat-label">Total Students</span>
+            <strong id="totalStudentsStat" class="stat-value">0</strong>
+          </div>
+        </article>
+
+        <article class="stat-card glass">
+          <div class="stat-icon stat-icon-blue">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+            </svg>
+          </div>
+          <div class="stat-info">
+            <span class="stat-label">Active Departments</span>
+            <strong id="activeDeptsStat" class="stat-value">0</strong>
+          </div>
+        </article>
+
+        <article class="stat-card glass">
+          <div class="stat-icon stat-icon-indigo">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+            </svg>
+          </div>
+          <div class="stat-info">
+            <span class="stat-label">Top Department</span>
+            <strong id="topDeptStat" class="stat-value stat-value-sm">—</strong>
+          </div>
+        </article>
+
+        <article class="stat-card glass">
+          <div class="stat-icon stat-icon-violet">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8" />
+              <line x1="21" y1="21" x2="16.65" y2="16.65" />
+            </svg>
+          </div>
+          <div class="stat-info">
+            <span class="stat-label">Filtered Results</span>
+            <strong id="filteredCountStat" class="stat-value">0</strong>
+          </div>
+        </article>
+      </section>
+
+      <!-- Department Breakdown Pills -->
+      <section class="dept-strip glass" aria-label="Department Statistics">
+        <div class="dept-strip-header">
+          <span class="dept-strip-title">Department Breakdown</span>
+        </div>
+        <div id="deptBreakdown" class="dept-pills">
+          <span class="dept-empty">No department data yet</span>
+        </div>
+      </section>
+
+      <!-- Main Content Grid -->
+      <div class="content-grid">
+        <!-- Student Form Card -->
+        <section id="formSection" class="card glass" aria-labelledby="formTitle">
+          <div class="card-header">
+            <div>
+              <h2 id="formTitle">Add New Student</h2>
+              <p class="card-subtitle">Fill in the student details below</p>
+            </div>
+            <button type="button" id="cancelEditBtn" class="btn btn-ghost hidden">
+              Cancel Edit
+            </button>
+          </div>
+
+          <form id="studentForm" novalidate>
+            <input type="hidden" id="editIndex" value="" />
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="fullName">Full Name <span class="req">*</span></label>
+                <input
+                  type="text"
+                  id="fullName"
+                  name="fullName"
+                  placeholder="e.g. Aarav Sharma"
+                  required
+                />
+                <small class="error-msg" id="fullNameError"></small>
+              </div>
+
+              <div class="form-group">
+                <label for="studentId">Student ID <span class="req">*</span></label>
+                <input
+                  type="text"
+                  id="studentId"
+                  name="studentId"
+                  placeholder="e.g. STU-2026-001"
+                  required
+                />
+                <small class="error-msg" id="studentIdError"></small>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="email">Email Address <span class="req">*</span></label>
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  placeholder="e.g. aarav@university.edu"
+                  required
+                />
+                <small class="error-msg" id="emailError"></small>
+              </div>
+
+              <div class="form-group">
+                <label for="phone">Phone Number <span class="req">*</span></label>
+                <input
+                  type="tel"
+                  id="phone"
+                  name="phone"
+                  placeholder="e.g. +91 9876543210"
+                  required
+                />
+                <small class="error-msg" id="phoneError"></small>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="dob">Date of Birth <span class="req">*</span></label>
+                <input type="date" id="dob" name="dob" required />
+                <small class="error-msg" id="dobError"></small>
+              </div>
+
+              <div class="form-group">
+                <label for="gender">Gender <span class="req">*</span></label>
+                <select id="gender" name="gender" required>
+                  <option value="">Select gender</option>
+                  <option value="Male">Male</option>
+                  <option value="Female">Female</option>
+                  <option value="Non-binary">Non-binary</option>
+                  <option value="Prefer not to say">Prefer not to say</option>
+                </select>
+                <small class="error-msg" id="genderError"></small>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="department">Department / Course <span class="req">*</span></label>
+                <select id="department" name="department" required>
+                  <option value="">Select department</option>
+                  <option value="Computer Science">Computer Science</option>
+                  <option value="Electronics">Electronics</option>
+                  <option value="Mechanical">Mechanical</option>
+                  <option value="Civil">Civil</option>
+                  <option value="Business Administration">Business Administration</option>
+                  <option value="Mathematics">Mathematics</option>
+                  <option value="Other">Other</option>
+                </select>
+                <small class="error-msg" id="departmentError"></small>
+              </div>
+
+              <div class="form-group">
+                <label for="year">Year / Semester <span class="req">*</span></label>
+                <select id="year" name="year" required>
+                  <option value="">Select year</option>
+                  <option value="1st Year">1st Year</option>
+                  <option value="2nd Year">2nd Year</option>
+                  <option value="3rd Year">3rd Year</option>
+                  <option value="4th Year">4th Year</option>
+                </select>
+                <small class="error-msg" id="yearError"></small>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="address">Address</label>
+              <textarea
+                id="address"
+                name="address"
+                rows="2"
+                placeholder="Street, City, State, ZIP"
+              ></textarea>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" id="submitBtn" class="btn btn-gradient">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z" />
+                  <polyline points="17 21 17 13 7 13 7 21" />
+                  <polyline points="7 3 7 8 15 8" />
+                </svg>
+                <span>Save Student</span>
+              </button>
+              <button type="button" id="clearFormBtn" class="btn btn-secondary">
+                Clear Form
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <!-- Student Records Table Card -->
+        <section id="recordsSection" class="card glass" aria-labelledby="recordsTitle">
+          <div class="card-header">
+            <div>
+              <h2 id="recordsTitle">Student Records</h2>
+              <p class="card-subtitle">Search, filter, edit, or export student data</p>
+            </div>
+          </div>
+
+          <div class="filter-bar">
+            <div class="search-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="8" />
+                <line x1="21" y1="21" x2="16.65" y2="16.65" />
+              </svg>
+              <input
+                type="search"
+                id="searchInput"
+                placeholder="Search by name, student ID, or email..."
+                aria-label="Search students"
+              />
+            </div>
+
+            <select id="filterDepartment" aria-label="Filter by department">
+              <option value="">All Departments</option>
+              <option value="Computer Science">Computer Science</option>
+              <option value="Electronics">Electronics</option>
+              <option value="Mechanical">Mechanical</option>
+              <option value="Civil">Civil</option>
+              <option value="Business Administration">Business Administration</option>
+              <option value="Mathematics">Mathematics</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+
+          <div class="table-wrapper">
+            <table id="studentTable">
+              <thead>
+                <tr>
+                  <th>Student ID</th>
+                  <th>Full Name</th>
+                  <th>Email &amp; Phone</th>
+                  <th>Department</th>
+                  <th>Year</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="studentTableBody"></tbody>
+            </table>
+
+            <div id="emptyState" class="empty-state">
+              <div class="empty-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                  <circle cx="9" cy="7" r="4" />
+                  <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                </svg>
+              </div>
+              <h3>No student records yet</h3>
+              <p>Add your first student using the registration form to see them here.</p>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script type="module" src="script.js"></script>
+</body>
+</html>
